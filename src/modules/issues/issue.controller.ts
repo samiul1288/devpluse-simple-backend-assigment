@@ -13,7 +13,7 @@ const createIssue = async (req: Request, res: Response) => {
       reporter_id: user.id,
     });
 
-      sendResponse(res, result, "Issue updated successfully");
+      sendResponse(res, result, "Issue created succesfully", 201);
   } catch (error: any) {
      console.log("CREATE ISSUE ERROR =>", error);
     res.status(500).json({
@@ -24,24 +24,34 @@ const createIssue = async (req: Request, res: Response) => {
 };
 const getAllIssues = async (req: Request, res: Response) => {
   try {
-    const result = await issueService.getAllIssuesFromDb();
+    const result = await issueService.getAllIssuesFromDb(req.query);
 
-     sendResponse(res, result, "Issue updated successfully");
+  
+sendResponse(
+  res,
+  result,
+  "Issues retrieved successfully"
+);
+;
   } catch (error: any) {
     console.log("GET ALL ISSUES ERROR =>", error);
-    res.status(500).json({
-      success: false,
-      message: error?.message || "Internal Server Error",
-    });
+
+    
+res.status(500).json({
+  success: false,
+  message: error?.message || "Internal Server Error",
+});
+    
   }
 };
+
 const getSingleIssue = async (req: Request, res: Response) => {
   try {
     const id = Number(req.params.id);
 
     const result = await issueService.getSingleIssueFromDb(id);
 
-     sendResponse(res, result, "Issue updated successfully");
+     sendResponse(res, result, "");
   } catch (error: any) {
     res.status(404).json({
       success: false,
@@ -73,7 +83,7 @@ const deleteIssue = async (req: Request, res: Response) => {
 
     const result = await issueService.deleteIssueFromDb(id, user);
 
-     sendResponse(res, result, "Issue updated successfully");
+     sendResponse(res, null, "Issue deleted successfully",200);
   } catch (error: any) {
     console.log("DELETE ISSUE ERROR =>", error);
 

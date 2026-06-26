@@ -3,6 +3,7 @@ import cors from "cors";
 
 import { authRoutes } from "./modules/auth/auth.route";
 import { issueRoutes } from "./modules/issues/issue.route";
+import { errorHandler } from "./middleware/error.middleware";
 
 const app = express();
 
@@ -19,14 +20,7 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/issues", issueRoutes);
 
-const errorHandler: import("express").ErrorRequestHandler = (err, req, res, next) => {
-  console.error(err);
-  res.status(500).json({
-    success: false,
-    message: err?.message || "Internal Server Error",
-  });
-};
-
+// Global Error Handler
 app.use(errorHandler);
 
 export default app;

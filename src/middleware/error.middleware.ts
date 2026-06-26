@@ -1,4 +1,4 @@
-import  type{ Request, Response, NextFunction } from "express";
+import { Request, Response, NextFunction } from "express";
 
 export const errorHandler = (
   err: any,
@@ -6,7 +6,7 @@ export const errorHandler = (
   res: Response,
   next: NextFunction,
 ) => {
-  console.log("GLOBAL ERROR =>", err);
+  console.error("GLOBAL ERROR =>", err);
 
   res.status(err.status || 500).json({
     success: false,

@@ -16,9 +16,20 @@ interface LoginPayload {
 }
 
 const signupIntoDB = async (payload: SignupPayload) => {
-  console.log(payload);
+  
   const { name, email, password, role } = payload;
 
+if (!name || !email || !password) {
+  throw new Error("All fields are required");
+}
+
+if (password.length < 6) {
+  throw new Error("Password must be at least 6 characters");
+}
+
+if (role && role !== "contributor" && role !== "maintainer") {
+  throw new Error("Invalid role");
+}
   const existingUser = await pool.query(
     `SELECT * FROM users WHERE email = $1`,
     [email],
@@ -48,7 +59,7 @@ const loginIntoDB = async (payload: LoginPayload) => {
   const user = await pool.query(`SELECT * FROM users WHERE email = $1`, [
     email,
   ]);
-
+console.log("USER =>", user.rows);
   if (user.rows.length === 0) {
     throw new Error("User not found");
   }

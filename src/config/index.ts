@@ -23,5 +23,5 @@ const config = {
   secret: process.env.JWT_SECRET,
   refresh_secret: process.env.JWT_REFRESH_SECRET,
 };
-
+console.log("DB URL =>", config.connection_string);
 export default config;
